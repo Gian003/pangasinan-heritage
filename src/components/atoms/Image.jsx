@@ -6,6 +6,13 @@ const ASPECT_CLASSES = {
   portrait: "aspect-[3/4]",
 };
 
+const BASE_PATH = process.env.NEX_PUBLIC_BASE_PATH || "";
+
+function resolveSrc(src) {
+  if (/^https?:\/\//.test(src)) return src;
+  return `${BASE_PATH}${src}`;
+}
+
 export default function Image({
   src,
   alt,
@@ -23,7 +30,7 @@ export default function Image({
       ].join(" ")}
     >
       <NextImage
-        src={src}
+        src={resolveSrc(src)}
         alt={alt}
         fill
         sizes={sizes}
