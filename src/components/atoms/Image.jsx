@@ -6,7 +6,7 @@ const ASPECT_CLASSES = {
   portrait: "aspect-[3/4]",
 };
 
-const BASE_PATH = process.env.NEX_PUBLIC_BASE_PATH || "";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 function resolveSrc(src) {
   if (/^https?:\/\//.test(src)) return src;
