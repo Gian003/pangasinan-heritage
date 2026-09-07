@@ -6,7 +6,6 @@ import HeaderNavigation from "@/components/organisms/HeaderNavigation";
 import SearchForm from "@/components/molecules/SearchForm";
 import HeritageGrid from "@/components/organisms/HeritageGrid";
 import Icon from "@/components/atoms/Icon";
-import Image from "next/image";
 import NavigationItem from "@/components/molecules/NavigationItem";
 
 const SITES = [
@@ -42,16 +41,6 @@ export default function Home() {
           <Icon name="map-pin" className="text-primary" />
           <Icon name="start" size="lg" className="text-primary" />
           <Icon name="search" title="search" />
-        </section>
-
-        <section className="mb-10 max-w-sm">
-          <Image
-            src="/hundred-islands-aerial.jpg"
-            alt="Hundred Islands, Alaminos, Pangasinan"
-            width={800}
-            height={600}
-            aspect="video"
-          />
         </section>
 
         <section>
