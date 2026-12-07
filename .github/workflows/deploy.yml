@@ -1,34 +1,49 @@
+# GITHUB ACTIONS: build the static site and publish it to GitHub Pages.
+# Runs automatically on every push to the `master` branch, so the live
+# website always matches the latest code (the "A" and "M" of JAMstack:
+# APIs/automation + Markup prebuilt at deploy time).
+#
+# One-time setup on GitHub: Settings → Pages → Source: "GitHub Actions".
+
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [master]
+  # Adds a "Run workflow" button in the Actions tab to redeploy manually.
+  workflow_dispatch:
 
+# Minimum permissions needed to publish to GitHub Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# If two pushes happen quickly, finish the running deploy before the next.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
+  # Job 1: install dependencies and run `next build` → static files in ./out
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci
+          node-version: 22 # Next.js 16 needs Node.js 20.9 or newer
+          cache: npm
+      - run: npm ci # clean install, exactly the versions in package-lock.json
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
+  # Job 2: publish the uploaded ./out folder as the live website.
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

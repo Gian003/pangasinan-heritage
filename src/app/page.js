@@ -1,82 +1,38 @@
-"use client";
-
+/**
+ * PAGE: /  (Home)
+ * A short introduction (hero) followed by all heritage sites as cards.
+ *
+ * No "use client" here: this is a Server Component, so at build time it is
+ * turned into plain HTML and sends no extra JavaScript for itself — the
+ * main reason the site loads quickly on 3G/4G.
+ */
 import Typography from "@/components/atoms/Typography";
-import HeritageCard from "@/components/molecules/HeritageCard";
-import HeaderNavigation from "@/components/organisms/HeaderNavigation";
-import SearchForm from "@/components/molecules/SearchForm";
+import Button from "@/components/atoms/Button";
 import HeritageGrid from "@/components/organisms/HeritageGrid";
-import Icon from "@/components/atoms/Icon";
-import NavigationItem from "@/components/molecules/NavigationItem";
-
-const SITES = [
-  {
-    title: "Hundred Islands",
-    description: "A group of islands off the coast of Alaminos, Pangasinan.",
-    region: "Western Pangasinan",
-    image: {
-      src: "/hundred-islands-aerial.jpg",
-      alt: "Hundred Islands aerial view, alaminos, pangasinan, philippines.",
-    },
-    href: "/destinations/west/hundred-islands",
-  },
-
-  {
-    title: "Minor Basilica of Our Lady of the Rosary of Manaoag ",
-    description: "A Roman Catholic church in Manaoag, Pangasinan.",
-    region: "Central Pangasinan",
-    image: {
-      src: "/Minor-Basilica-of-Our-Lady-of-the-Rosary-of-Manaoag.jpg",
-      alt: "Minor Basilica of Our Lady of the Rosary of Manaoag, Pangasinan, Philippines.",
-    },
-    href: "/destinations/central/manaoag-basilica",
-  },
-];
+import { HERITAGE_SITES } from "@/data/heritageSites";
 
 export default function Home() {
   return (
-    <>
-      <HeaderNavigation />
-      <main className="min-h-screen p-8 sm:p-12">
-        <section className="mb-10 flex items-center gap-4">
-          <Icon name="map-pin" className="text-primary" />
-          <Icon name="start" size="lg" className="text-primary" />
-          <Icon name="search" title="search" />
-        </section>
+    // mx-auto + max-w-5xl: centered content that lines up with the header.
+    // px-4 on phones, more padding (sm:) on larger screens = mobile-first.
+    <main
+      id="main-content"
+      className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-12"
+    >
+      {/* Hero: the one and only h1 on this page. */}
+      <section className="mb-10">
+        <Typography variant="h1" className="mb-3">
+          Pangasinan Heritage Showcase
+        </Typography>
+        <Typography variant="body" className="mb-6 max-w-2xl">
+          Discover the Hundred Islands, the Minor Basilica of Our Lady of the
+          Rosary of Manaoag, and other natural, religious, historical and
+          cultural heritage sites of Pangasinan, Philippines.
+        </Typography>
+        <Button href="/destinations/">Explore destinations</Button>
+      </section>
 
-        <section>
-          <HeritageCard
-            title="Hundred Islands"
-            description="A national park of over a hundred isalnds off the coast of Alaminos, Pangasinan."
-            region="Western Pangasinan"
-            image={{
-              src: "/hundred-islands-aerial.jpg",
-              alt: "Hundred Islands aerial view, alaminos, pangasinan, philippines.",
-            }}
-            href="/destinations/west/hundred-islands"
-          />
-        </section>
-
-        <nav className="m-10 flex gap-2">
-          <NavigationItem label="Home" href="/" isActive />
-          <NavigationItem label="Destinations" href="/destinations" />
-          <NavigationItem label="About" href="/about" />
-        </nav>
-
-        <section className="m-10">
-          <Typography variant="h1">Pangasinan Heritage Showcase</Typography>
-          <Typography variant="body">
-            Discover the Hundred Islands, Bolinao LightHouse, and Balungao Hot
-            Spring.
-          </Typography>
-          <Typography variant="caption">Updated August 2026</Typography>
-        </section>
-
-        <section className="mb-10 max-w-md">
-          <SearchForm onSearch={(query) => alert(`Searching for: ${query}`)} />
-        </section>
-
-        <HeritageGrid title="Featured Heritage Sites" sites={SITES} />
-      </main>
-    </>
+      <HeritageGrid title="Featured Heritage Sites" sites={HERITAGE_SITES} />
+    </main>
   );
 }

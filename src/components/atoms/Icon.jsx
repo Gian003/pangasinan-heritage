@@ -1,3 +1,17 @@
+/**
+ * ATOM: Icon
+ * Small inline SVG icons. They are drawn from path data below instead of
+ * downloading an icon library or image files — zero extra network requests,
+ * which helps on slow mobile data.
+ *
+ * Accessibility:
+ *   - No `title` → decorative: hidden from screen readers (aria-hidden).
+ *   - With `title` → meaningful: announced as an image with that name.
+ *
+ * Usage: <Icon name="map-pin" size="sm" />   <Icon name="search" title="Search" />
+ */
+
+/** SVG path data for each icon (24×24 grid). Add new icons here. */
 const ICONS = {
   "map-pin":
     "M12 21s-7-7.58-7-12a7 7 0 1 1 14 0c0 4.42-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
@@ -16,7 +30,10 @@ const SIZE_CLASSES = {
 
 export default function Icon({ name, size = "md", className = "", title }) {
   const path = ICONS[name];
-  if (!path) return null;
+  if (!path) return null; // unknown icon name → render nothing
+
+  // stroke="currentColor" makes the icon use the surrounding text color,
+  // so `className="text-primary"` colors it.
 
   const isDecorative = !title;
 
